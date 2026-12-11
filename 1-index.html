@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sizer - Solana position sizing from live CoinGecko data</title>
+<meta name="description" content="Size a Solana position from your equity and a volatility stop, then see the liquidation price, slippage estimate and liquidity cap behind the number.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">S</span>
+      <div>
+        <h1>Sizer</h1>
+        <p class="tag">Position size, stop distance, liquidation and slippage for Solana tokens. Every number names the input and the CoinGecko endpoint behind it.</p>
+      </div>
+    </div>
+    <div id="source" class="source" aria-live="polite">loading market data...</div>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="panel controls" aria-label="Inputs">
+    <h2>Inputs</h2>
+
+    <label for="token">Token</label>
+    <select id="token"></select>
+
+    <fieldset class="side">
+      <legend>Side</legend>
+      <label><input type="radio" name="side" value="long" checked> Long</label>
+      <label><input type="radio" name="side" value="short"> Short</label>
+    </fieldset>
+
+    <label for="equity">Account equity (USD)</label>
+    <input id="equity" type="number" min="1" step="10" value="10000">
+
+    <label for="risk">Risk per trade (% of equity)</label>
+    <input id="risk" type="number" min="0.1" max="20" step="0.1" value="1">
+
+    <label for="leverage">Leverage (1 = spot)</label>
+    <input id="leverage" type="number" min="1" max="50" step="1" value="1">
+
+    <label for="atrMult">Stop distance (x ATR 14)</label>
+    <input id="atrMult" type="number" min="0.5" max="6" step="0.1" value="2">
+
+    <label for="participation">Max share of 24h volume (%)</label>
+    <input id="participation" type="number" min="0.01" max="5" step="0.01" value="0.05">
+
+    <button id="recalc" type="button">Recalculate</button>
+    <p class="hint">Nothing is signed, connected or sent. The page reads public market data and does arithmetic in your browser.</p>
+  </section>
+
+  <section class="panel results" aria-label="Results">
+    <h2>Plan</h2>
+    <div id="verdicts" class="verdicts"></div>
+    <div class="cards" id="cards"></div>
+    <h3>Receipts</h3>
+    <table class="receipts">
+      <thead><tr><th>Number</th><th>Value</th><th>Where it came from</th></tr></thead>
+      <tbody id="receipts"></tbody>
+    </table>
+  </section>
+
+  <section class="panel wide" aria-label="Limits">
+    <h2>What would make this wrong</h2>
+    <ul class="limits">
+      <li><strong>The stop is a model, not a promise.</strong> It is 2 x ATR(14) from CoinGecko's 4-hour candles. A gap through the stop fills worse than the stop.</li>
+      <li><strong>Slippage is a shape, not a calibration.</strong> The estimate is 0.35 x sqrt(order / 24h volume). CoinGecko does not publish an order book, so this cannot see depth, spread or routing.</li>
+      <li><strong>24h volume is not your venue's liquidity.</strong> It aggregates every market CoinGecko tracks for the token, most of it off Solana.</li>
+      <li><strong>Liquidation is an isolated-margin approximation</strong> with a 0.5% maintenance margin. Your venue's tiers, funding and fees move it.</li>
+      <li><strong>Public API, no key.</strong> CoinGecko rate-limits unauthenticated calls; when that happens the page shows the last cached sample and says so.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Built for the Superteam Earn x CoinGecko Long Tail hackathon, Trading &amp; Financial Markets track. Data: CoinGecko public API. No wallet connection, no order placement.</p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
