@@ -44,7 +44,7 @@ Every number in the results panel is repeated in a receipts table with the endpo
 
 ## What is new
 
-This repository is new work written on 11 December 2026 for this hackathon, after the 1 December start. It does not reuse code from the author's earlier Long Tail entry (SolWatch, the AI Agents track): different product, different engine, different UI. The shared habit, showing the rule and the endpoint behind every number, is a writing style, not shared code. The `src/engine.js` file, its 16 tests and the `docs/` app were written here.
+This repository is new work written on 11 December 2026 for this hackathon, after the 1 December start. It does not reuse code from the author's earlier Long Tail entry (SolWatch, the AI Agents track): different product, different engine, different UI. The shared habit, showing the rule and the endpoint behind every number, is a writing style, not shared code. The `engine.js` file, its 16 tests and the static app in the repo root were written here.
 
 ## Run it
 
